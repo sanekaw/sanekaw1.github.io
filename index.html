@@ -1,12 +1,4 @@
 <!DOCTYPE html>
-<!--
-  Кофейня «Пример 3» - одностраничный сайт (каталог меню)
-  Стек: HTML + CSS + JS в одном файле, без бэкенда, без внешних SDK/трекеров.
-  Внешние ресурсы (обоснование):
-    - Google Fonts (шрифты Playfair Display и Inter) - свободная лицензия SIL OFL, https://fonts.google.com
-    - Изображения Unsplash - свободная лицензия Unsplash License (коммерческое использование разрешено, атрибуция приветствуется), https://unsplash.com/license
-  Никакой аналитики, виджетов и трекеров не подключено (аудит сторонних SDK: 0 внешних скриптов).
--->
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -17,11 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ===== Дизайн-система =====
-   Палитра: «утро в обжарочном цехе» - тёплая кремово-крафтовая основа,
-   эспрессо-коричневый как текст, терракота как акцент действий.
-   Обоснование: кофейня - это тепло, зерно и бумага крафт-пакетов;
-   холодные дефолтные синие/фиолетовые здесь чужие. Контраст проверен по WCAG AA. */
+/* 
 :root{
   --bg:#F6F1E8;        /* тёплый крем */
   --surface:#FFFDF8;   /* карточки */
@@ -45,18 +33,15 @@ body{
 h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}
 h1{font-size:clamp(2rem,5vw,3.2rem)}
 h2{font-size:clamp(1.5rem,3.5vw,2.2rem);margin-bottom:.5rem}
-/* Правка 4: заголовки карточек - заметные, но не чрезмерно жирные (600) */
 .card__row h3{
   font-size:1.1rem;
-  font-weight:600;        /* заметно, но не чрезмерно жирно */
-  line-height:1.35;       /* не меньше 1.2 */
-  overflow-wrap:anywhere; /* название никогда не обрезается */
+  font-weight:600;        
+  line-height:1.35;       
+  overflow-wrap:anywhere; 
   min-width:0;
 }
 .card__row{overflow:visible}
 img{max-width:100%;display:block}
-/* Правка 1: непрерывное подчёркивание всех ссылок:
-   skip-ink отключён, фиксированная толщина, смещение, неразрывный хвост строки */
 a{
   color:var(--accent);
   text-decoration-line:underline;
@@ -64,9 +49,9 @@ a{
   text-decoration-skip-ink:none;
   text-underline-offset:3px;
   text-underline-position:from-font;
-  white-space:nowrap; /* не даём подчёркиванию рваться на переносах/пробелах */
+  white-space:nowrap; 
 }
-.nav a{text-decoration:none} /* пункты навигации подчёркиваются на hover линией ::after - оставляем как дизайн */
+.nav a{text-decoration:none} 
 :focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px;border-radius:4px}
 .skip-link{position:absolute;left:-999px;top:0;background:var(--surface);padding:.75rem 1rem;z-index:100}
 .skip-link:focus{left:.5rem;top:.5rem}
@@ -134,21 +119,19 @@ section{padding:calc(var(--space)*2.5) 0}
   overflow:hidden;display:flex;flex-direction:column;
   transition:transform var(--dur),box-shadow var(--dur),opacity .5s ease;
 }
-/* Правка 4: hover - только мягкое поднятие, тень и zoom фото; текст никогда не масштабируется */
+
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.card__imgwrap{overflow:hidden;background:#EDE4D4} /* обрезка zoom-а фото + аккуратная однотонная заливка вместо битой картинки (без иконок) */
+.card__imgwrap{overflow:hidden;background:#EDE4D4} 
 .card__imgwrap img{aspect-ratio:4/3;object-fit:cover;transition:transform .4s ease;will-change:transform}
-.card:hover .card__imgwrap img{transform:scale(1.05)} /* scale ТОЛЬКО на изображении, текст не масштабируется никогда */
+.card:hover .card__imgwrap img{transform:scale(1.05)} 
 .card__body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1;min-width:0;overflow-wrap:break-word}
 .card__row{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
 .price{font-weight:600;color:var(--accent);white-space:nowrap}
 .card__desc{color:var(--ink-soft);font-size:.92rem;flex:1}
-/* Правка 3: программное скрытие карточек фильтрацией (display, а не visibility) */
 .card.hidden{display:none}
 .tag{align-self:flex-start;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);background:var(--bg);padding:.15rem .6rem;border-radius:999px}
 .no-results{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:3rem 0}
 
-/* Появление при скролле: только opacity/transform - без reflow */
 .reveal{opacity:0;transform:translateY(16px)}
 .reveal.is-visible{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
 
@@ -180,16 +163,12 @@ section{padding:calc(var(--space)*2.5) 0}
 .modal__body{padding:1.4rem;overflow-y:auto;color:var(--ink-soft);font-size:.95rem}
 .modal__body h3{margin:1rem 0 .4rem;color:var(--ink)}
 
-/* ===== Битые изображения: тихо скрываем <img>, без иконок-заглушек =====
-   Если фото товара не загрузилось (медленная сеть, оффлайн), карточка
-   остаётся аккуратной: на месте фото - однотонная заливка .card__imgwrap. */
+
 document.querySelectorAll('.card__imgwrap img').forEach(img => {
   img.addEventListener('error', () => { img.style.display = 'none'; });
 });
 
-/* ===== Cookie-баннер: всплывающее окно по центру с затемнением =====
-   Не блокирует навигацию: по overlay можно кликнуть (равнозначно «Отклонить»),
-   Escape тоже закрывает как «Отклонить», скролл страницы не блокируется. */
+
 .cookie-overlay{position:fixed;inset:0;z-index:110;background:rgba(42,28,18,.45);display:none}
 .cookie-overlay.is-open{display:block}
 .cookie{position:fixed;left:1rem;right:1rem;bottom:1.5rem;z-index:111;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.3rem 1.4rem;display:none;max-width:560px;margin:0 auto}
@@ -220,7 +199,6 @@ document.querySelectorAll('.card__imgwrap img').forEach(img => {
   .nav.is-open{transform:none}
   .nav a{padding:1rem var(--space);border-top:1px solid var(--line)}
 }
-/* Уважаем системную настройку «меньше движения» */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
@@ -274,7 +252,6 @@ document.querySelectorAll('.card__imgwrap img').forEach(img => {
         </div>
       </div>
       <div class="grid" id="grid" role="list" aria-label="Позиции меню">
-        <!-- Кофе. Изображения: Unsplash License (https://unsplash.com/license), фото свободны для использования без обязательной атрибуции -->
         <article class="card reveal" role="listitem" data-category="coffee">
           <div class="card__imgwrap"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=70" alt="Чашка эспрессо с плотной светло-коричневой пенкой на деревянном столе"></div>
           <div class="card__body">
@@ -386,7 +363,7 @@ document.querySelectorAll('.card__imgwrap img').forEach(img => {
     </div>
   </section>
 
-  <!-- Контакты (только текст, без карты внизу, без форм и сбора данных) -->
+  <!-- Контакты  -->
   <section id="contacts" aria-labelledby="contacts-title">
     <div class="container">
       <h2 id="contacts-title">Как нас найти</h2>
@@ -425,7 +402,7 @@ document.querySelectorAll('.card__imgwrap img').forEach(img => {
   </section>
 </main>
 
-<!-- Футер: контакты + документы. Карты внизу намеренно нет. -->
+<!-- Футер -->
 <footer class="footer">
   <div class="container">
     <div class="footer__grid">
@@ -452,8 +429,7 @@ document.querySelectorAll('.card__imgwrap img').forEach(img => {
   </div>
 </footer>
 
-<!-- Cookie-баннер: всплывающее окно. Overlay кликабелен (= «Отклонить»).
-     Согласие/отказ/настройки хранятся в localStorage 180 дней. -->
+<!-- Cookie-баннер -->
 <div class="cookie-overlay" id="cookie-overlay"></div>
 <div class="cookie" id="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
   <div class="cookie__head">
@@ -499,10 +475,7 @@ nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   burger.setAttribute('aria-expanded', 'false');
 }));
 
-/* ===== Каталог: модуль фильтрации и поиска =====
-   Единая функция applyFilters(): пересечение условий
-   (активная категория AND поисковый запрос).
-   Категория «Все» = null, показываем весь каталог. */
+/* ===== Каталог */
 const grid = document.getElementById('grid');
 const cards = [...grid.querySelectorAll('.card')];
 const noResults = document.getElementById('no-results');
@@ -520,9 +493,9 @@ function applyFilters() {
       : card.dataset.category === activeCategory;
     const okSearch = q === ''
       ? true
-      : card.textContent.toLowerCase().includes(q); // название + описание
-    const show = okCategory && okSearch;            // пересечение условий
-    card.classList.toggle('hidden', !show);         // display:none через CSS .card.hidden
+      : card.textContent.toLowerCase().includes(q); 
+    const show = okCategory && okSearch;            
+    card.classList.toggle('hidden', !show);         
     if (show) visible++;
   });
   noResults.hidden = visible > 0;
@@ -531,7 +504,7 @@ function applyFilters() {
     : 'Ничего не найдено в выбранной категории. Попробуйте другой запрос или категорию «Все».';
 }
 
-/* Фильтры: настоящие <button>. Снимаем .active со всех, ставим нажатой, применяем. */
+/* Фильтры */
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
     filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
@@ -542,14 +515,13 @@ filterBtns.forEach(btn => {
   });
 });
 
-/* Поиск: <input type="search" aria-label>, debounce 180 мс, без учёта регистра.
-   Пустое поле = поиск отключён, работает только фильтр. */
+/* Поиск */
 searchInput.addEventListener('input', () => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(applyFilters, 180);
 });
 
-/* ===== Появление карточек при скролле (только opacity/transform) ===== */
+/* ===== Появление карточек при скролле  ===== */
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
 }, { threshold: .15 });
@@ -579,7 +551,7 @@ let lastFocus = null;
 function openDoc(key) {
   const d = DOCS[key]; if (!d) return;
   docTitle.textContent = d.t;
-  docBody.innerHTML = d.h; /* содержимое: наш собственный статичный текст, не пользовательский ввод */
+  docBody.innerHTML = d.h; /* содержимое */
   lastFocus = document.activeElement;
   modal.classList.add('is-open');
   document.body.style.overflow = 'hidden';
@@ -609,17 +581,11 @@ document.addEventListener('keydown', e => {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 });
-
-/* ===== Битые изображения: тихо скрываем <img>, без иконок-заглушек =====
-   Если фото товара не загрузилось (медленная сеть, оффлайн), карточка
-   остаётся аккуратной: на месте фото - однотонная заливка .card__imgwrap. */
 document.querySelectorAll('.card__imgwrap img').forEach(img => {
   img.addEventListener('error', () => { img.style.display = 'none'; });
 });
 
-/* ===== Cookie-баннер: всплывающее окно с выбором категорий =====
-   Хранение: localStorage, ключ cookie_consent, срок 180 дней.
-   Значения: all / necessary / declined (+ категорийные флаги). */
+/* ===== Cookie-баннер */
 const cookie = document.getElementById('cookie');
 const cookieOverlay = document.getElementById('cookie-overlay');
 const COOKIE_KEY = 'cookie_consent';
@@ -647,22 +613,17 @@ function closeCookie() {
   cookie.classList.remove('is-open');
   cookieOverlay.classList.remove('is-open');
 }
-/* Показ через 600 мс после загрузки, только если нет действующего согласия */
+
 try {
   if (!readConsent()) setTimeout(showCookie, 600);
-} catch (e) { /* без localStorage баннер покажется при каждом визите */ }
-
-/* Кнопки: «Принять все» - согласие на все категории */
+} catch (e) { 
 document.getElementById('cookie-accept').addEventListener('click', () => saveConsent({ mode:'all', analytics:true, marketing:true }));
-/* «Отклонить» - только обязательные */
 document.getElementById('cookie-decline').addEventListener('click', () => saveConsent({ mode:'declined', analytics:false, marketing:false }));
-/* «Настройки» - раскрывает категории; «Сохранить выбор» появляется внутри */
 document.getElementById('cookie-settings-btn').addEventListener('click', () => {
   const s = document.getElementById('cookie-settings');
   const open = s.classList.toggle('is-open');
   document.getElementById('cookie-settings-btn').setAttribute('aria-expanded', String(open));
   if (open) {
-    /* добавим кнопку сохранения выбора при первом раскрытии */
     if (!document.getElementById('cookie-save')) {
       const b = document.createElement('button');
       b.className = 'btn'; b.id = 'cookie-save'; b.textContent = 'Сохранить выбор';
@@ -675,11 +636,7 @@ document.getElementById('cookie-settings-btn').addEventListener('click', () => {
     }
   }
 });
-/* Кнопка «×» = «Отклонить»: пользователь не дал явного согласия,
-   по умолчанию записываем только обязательные cookie. Это честный
-   отказ, а не скрытое согласие, и баннер больше не вернётся. */
 document.getElementById('cookie-close').addEventListener('click', () => saveConsent({ mode:'declined', analytics:false, marketing:false }));
-/* Клик по затемнению = «Отклонить» (не блокируем навигацию по сайту) */
 cookieOverlay.addEventListener('click', () => saveConsent({ mode:'declined', analytics:false, marketing:false }));
 </script>
 </body>
