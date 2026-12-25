@@ -1,643 +1,215 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Кофейня «Пример 3» - меню и контакты</title>
-<meta name="description" content="Каталог меню кофейни «Пример 3»: кофе, десерты и сезонные напитки. Текстовые контакты, без форм и сбора данных.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* 
-:root{
-  --bg:#F6F1E8;        /* тёплый крем */
-  --surface:#FFFDF8;   /* карточки */
-  --ink:#33241A;       /* эспрессо, контраст к --bg ≈ 10.9:1 */
-  --ink-soft:#5A4231;  /* вторичный текст, контраст ≈ 6.8:1 */
-  --accent:#9A4B1F;    /* терракота, белый текст поверх ≈ 6.2:1 */
-  --accent-dark:#7E3C17;
-  --line:#E4D9C8;
-  --radius:14px;
-  --space:clamp(1rem, 2.5vw, 1.75rem);
-  --shadow:0 6px 24px rgba(51,36,26,.08);
-  --dur:.25s;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Inter',system-ui,sans-serif;
-  background:var(--bg);color:var(--ink);
-  line-height:1.6;font-size:16px;
-}
-h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}
-h1{font-size:clamp(2rem,5vw,3.2rem)}
-h2{font-size:clamp(1.5rem,3.5vw,2.2rem);margin-bottom:.5rem}
-.card__row h3{
-  font-size:1.1rem;
-  font-weight:600;        
-  line-height:1.35;       
-  overflow-wrap:anywhere; 
-  min-width:0;
-}
-.card__row{overflow:visible}
-img{max-width:100%;display:block}
-a{
-  color:var(--accent);
-  text-decoration-line:underline;
-  text-decoration-thickness:1.5px;
-  text-decoration-skip-ink:none;
-  text-underline-offset:3px;
-  text-underline-position:from-font;
-  white-space:nowrap; 
-}
-.nav a{text-decoration:none} 
-:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px;border-radius:4px}
-.skip-link{position:absolute;left:-999px;top:0;background:var(--surface);padding:.75rem 1rem;z-index:100}
-.skip-link:focus{left:.5rem;top:.5rem}
-.container{max-width:1120px;margin:0 auto;padding:0 var(--space)}
-section{padding:calc(var(--space)*2.5) 0}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* ===== Кнопки ===== */
-.btn{
-  display:inline-block;border:none;cursor:pointer;
-  background:var(--accent);color:#fff;
-  font:600 1rem 'Inter',sans-serif;
-  padding:.7rem 1.4rem;border-radius:999px;
-  transition:background var(--dur),transform var(--dur),box-shadow var(--dur);
-  will-change:transform;
-}
-.btn:hover{background:var(--accent-dark);box-shadow:var(--shadow)}
-.btn:active{transform:scale(.97)}
-.btn--ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
-.btn--ghost:hover{background:var(--accent);color:#fff}
-.btn--chip{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);padding:.5rem 1.1rem;font-weight:500}
-.btn--chip:hover{border-color:var(--accent)}
-.btn--chip[aria-pressed="true"],.btn--chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-
-/* ===== Шапка ===== */
-.header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(246,241,232,.92);backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);
-}
-.header__row{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:600;color:var(--ink);text-decoration:none}
-.logo span{color:var(--accent)}
-.nav{display:flex;gap:1.5rem}
-.nav a{color:var(--ink);font-weight:500;position:relative}
-.nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--dur)}
-.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
-.burger{display:none;background:none;border:none;width:44px;height:44px;cursor:pointer}
-.burger span,.burger span::before,.burger span::after{display:block;width:22px;height:2px;background:var(--ink);position:relative;transition:transform var(--dur),opacity var(--dur)}
-.burger span::before{content:"";position:absolute;top:-7px}
-.burger span::after{content:"";position:absolute;top:7px}
-.burger[aria-expanded="true"] span{background:transparent}
-.burger[aria-expanded="true"] span::before{transform:translateY(7px) rotate(45deg)}
-.burger[aria-expanded="true"] span::after{transform:translateY(-7px) rotate(-45deg)}
-
-/* ===== Hero ===== */
-.hero{padding-top:calc(var(--space)*3)}
-.hero p.lede{font-size:1.15rem;color:var(--ink-soft);max-width:34rem;margin:1rem 0 1.5rem}
-
-/* ===== Каталог ===== */
-.catalog__toolbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin:1.5rem 0}
-.search{position:relative;flex:1;min-width:220px}
-.search input{
-  width:100%;padding:.7rem 1rem .7rem 2.6rem;
-  border:1.5px solid var(--line);border-radius:999px;
-  background:var(--surface);font:inherit;color:var(--ink);
-  transition:border-color var(--dur);
-}
-.search input:focus{border-color:var(--accent)}
-.search svg{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);pointer-events:none}
-.filters{display:flex;flex-wrap:wrap;gap:.5rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--space)}
-.card{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;display:flex;flex-direction:column;
-  transition:transform var(--dur),box-shadow var(--dur),opacity .5s ease;
-}
-
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.card__imgwrap{overflow:hidden;background:#EDE4D4} 
-.card__imgwrap img{aspect-ratio:4/3;object-fit:cover;transition:transform .4s ease;will-change:transform}
-.card:hover .card__imgwrap img{transform:scale(1.05)} 
-.card__body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1;min-width:0;overflow-wrap:break-word}
-.card__row{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
-.price{font-weight:600;color:var(--accent);white-space:nowrap}
-.card__desc{color:var(--ink-soft);font-size:.92rem;flex:1}
-.card.hidden{display:none}
-.tag{align-self:flex-start;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);background:var(--bg);padding:.15rem .6rem;border-radius:999px}
-.no-results{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:3rem 0}
-
-.reveal{opacity:0;transform:translateY(16px)}
-.reveal.is-visible{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
-
-/* ===== Аккордеон ===== */
-.accordion{margin-top:1rem}
-.accordion__item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.75rem;overflow:hidden}
-.accordion__btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.2rem;background:none;border:none;font:600 1rem 'Inter',sans-serif;color:var(--ink);cursor:pointer;text-align:left}
-.accordion__btn .chev{transition:transform var(--dur);flex-shrink:0}
-.accordion__btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.accordion__panel{padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .3s ease}
-.accordion__panel p{padding-bottom:1rem;color:var(--ink-soft)}
-
-/* ===== Футер ===== */
-.footer{background:#2A1C12;color:#EFE6DA;padding:calc(var(--space)*2.5) 0;margin-top:var(--space)}
-.footer a{color:#F3C08A}
-.footer__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
-.footer h3{color:#fff;margin-bottom:.75rem}
-.footer__bottom{margin-top:2rem;padding-top:1.25rem;border-top:1px solid rgba(239,230,218,.2);font-size:.85rem;color:#C9B8A6}
-.kid-note{font-size:.85rem;color:#C9B8A6;margin-top:1rem}
-
-/* ===== Модальные окна ===== */
-.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:1rem}
-.modal.is-open{display:flex}
-.modal__overlay{position:absolute;inset:0;background:rgba(42,28,18,.55)}
-.modal__box{position:relative;background:var(--surface);border-radius:var(--radius);max-width:640px;width:100%;max-height:85vh;display:flex;flex-direction:column;box-shadow:var(--shadow)}
-.modal__head{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.4rem;border-bottom:1px solid var(--line)}
-.modal__head h2{font-size:1.25rem;margin:0}
-.modal__close{background:none;border:none;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--ink);width:44px;height:44px}
-.modal__body{padding:1.4rem;overflow-y:auto;color:var(--ink-soft);font-size:.95rem}
-.modal__body h3{margin:1rem 0 .4rem;color:var(--ink)}
-
-
-document.querySelectorAll('.card__imgwrap img').forEach(img => {
-  img.addEventListener('error', () => { img.style.display = 'none'; });
-});
-
-
-.cookie-overlay{position:fixed;inset:0;z-index:110;background:rgba(42,28,18,.45);display:none}
-.cookie-overlay.is-open{display:block}
-.cookie{position:fixed;left:1rem;right:1rem;bottom:1.5rem;z-index:111;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.3rem 1.4rem;display:none;max-width:560px;margin:0 auto}
-.cookie.is-open{display:block;animation:cookieIn .3s ease}
-@keyframes cookieIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.cookie__head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.5rem}
-.cookie__close{background:none;border:none;font-size:1.5rem;line-height:1;cursor:pointer;color:var(--ink);width:40px;height:40px;flex-shrink:0}
-.cookie p{color:var(--ink-soft);font-size:.92rem;margin-bottom:.9rem}
-.cookie__row{display:flex;flex-wrap:wrap;gap:.6rem}
-.cookie__settings{display:none;margin:.25rem 0 .9rem}
-.cookie__settings.is-open{display:grid;gap:.55rem}
-.cookie__cat{display:flex;align-items:flex-start;gap:.6rem;font-size:.92rem;color:var(--ink-soft)}
-.cookie__cat input{margin-top:.25rem;width:18px;height:18px;accent-color:var(--accent);flex-shrink:0}
-.cookie__cat strong{color:var(--ink)}
-@media (max-width:480px){
-  .cookie{left:.75rem;right:.75rem;bottom:.75rem;padding:1rem}
-  .cookie__row .btn{width:100%}
-}
-
-/* ===== Адаптив ===== */
-@media (max-width:760px){
-  .burger{display:block}
-  .nav{
-    position:fixed;inset:64px 0 auto 0;flex-direction:column;gap:0;
-    background:var(--surface);border-bottom:1px solid var(--line);
-    transform:translateY(-110%);transition:transform .3s ease;
-  }
-  .nav.is-open{transform:none}
-  .nav a{padding:1rem var(--space);border-top:1px solid var(--line)}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
-  .reveal{opacity:1;transform:none}
-  .card:hover{transform:none}
-  .card:hover img{transform:none}
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кофейня «Пример» – кофе и тихое место на Садовой</title>
+<meta name="description" content="Кофейня «Пример»: 16 напитков в меню, самовывоз и доставка в пределах МКАД. Цены, документы и реквизиты – на сайте.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E261F'/%3E%3Cpath d='M8 11h12v7a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z' fill='%23C9A45C'/%3E%3Cpath d='M20 13h2a3 3 0 0 1 0 6h-2' fill='none' stroke='%23C9A45C' stroke-width='2'/%3E%3C/svg%3E">
 </head>
 <body>
-<a class="skip-link" href="#menu">Перейти к меню</a>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
 
-<header class="header">
-  <div class="container header__row">
-    <a class="logo" href="#top">Пример<span>&nbsp;3</span></a>
-    <nav class="nav" id="site-nav" aria-label="Основная навигация">
-      <a href="#menu">Меню</a>
-      <a href="#about">О нас</a>
-      <a href="#contacts">Контакты</a>
-      <a href="#faq">Вопросы</a>
+<header class="site-header">
+  <div class="garland" aria-hidden="true"></div>
+  <div class="wrap header-in">
+    <a class="logo" href="index.html" aria-label="Кофейня «Пример» – на главную">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Пример<span class="logo-sub">кофейня</span></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+      <ul>
+        <li><a href="index.html" aria-current="page">Главная</a></li>
+        <li><a href="menu.html">Меню</a></li>
+        <li><a href="index.html#about">О кофейне</a></li>
+        <li><a href="index.html#contacts">Контакты</a></li>
+        <li><a href="legal.html">Документы</a></li>
+      </ul>
     </nav>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню навигации"><span></span></button>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span class="sr-only">Открыть меню</span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
   </div>
 </header>
 
-<main id="top">
-  <!-- Hero -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="container">
-      <h1 id="hero-title">Кофейня «Пример&nbsp;3»</h1>
-      <p class="lede">Мы сами обжариваем зерно каждую неделю и варим кофе на двух эспрессо-машинах: очередь двигается, а чашка не ждёт. Загляните за свежим капучино или откройте наше меню прямо здесь.</p>
-      <a class="btn" href="#menu">Смотреть меню</a>
-    </div>
-  </section>
+<main id="main">
 
-  <!-- Каталог -->
-  <section id="menu" aria-labelledby="menu-title">
-    <div class="container">
-      <h2 id="menu-title">Меню</h2>
-      <p style="color:var(--ink-soft);max-width:38rem">Каталог обновляем по мере сезонных поставок. Цены указаны за порцию; уточнить наличие можно по телефону или на месте.</p>
-      <div class="catalog__toolbar">
-        <div class="search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#5A4231" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="#5A4231" stroke-width="2" stroke-linecap="round"/></svg>
-          <input type="search" id="search" placeholder="Найти в меню: латте, чизкейк…" aria-label="Поиск по меню" autocomplete="off">
-        </div>
-        <div class="filters" role="group" aria-label="Фильтр по категориям">
-          <button class="btn btn--chip" type="button" data-filter="all" aria-pressed="true">Все</button>
-          <button class="btn btn--chip" type="button" data-filter="coffee" aria-pressed="false">Кофе</button>
-          <button class="btn btn--chip" type="button" data-filter="dessert" aria-pressed="false">Десерты</button>
-          <button class="btn btn--chip" type="button" data-filter="seasonal" aria-pressed="false">Сезонное</button>
+  <section class="hero">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <p class="eyebrow">Кофейня · Москва, Садовая, 12</p>
+        <h1>Кофе, о котором <span class="accent">говорят просто</span></h1>
+        <p class="lead">В меню 16 напитков: от двойного эспрессо до глясе с мороженым. Готовим за 3–5 минут, честно рассказываем, что в стакане и сколько это стоит.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="menu.html">Смотреть меню</a>
+          <a class="btn btn-ghost-light" href="#about">О кофейне</a>
         </div>
       </div>
-      <div class="grid" id="grid" role="list" aria-label="Позиции меню">
-        <article class="card reveal" role="listitem" data-category="coffee">
-          <div class="card__imgwrap"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=70" alt="Чашка эспрессо с плотной светло-коричневой пенкой на деревянном столе"></div>
-          <div class="card__body">
-            <span class="tag">Кофе</span>
-            <div class="card__row"><h3>Эспрессо</h3><span class="price">160 ₽</span></div>
-            <p class="card__desc">Двойная порция из бразильской обжарки: ореховый, плотный, с мягкой кислинкой.</p>
-          </div>
-        </article>
-        <article class="card reveal" role="listitem" data-category="coffee">
-          <div class="card__imgwrap"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=70" alt="Капучино в белой керамической чашке с рисунком латте-арт в виде листа"></div>
-          <div class="card__body">
-            <span class="tag">Кофе</span>
-            <div class="card__row"><h3>Капучино</h3><span class="price">240 ₽</span></div>
-            <p class="card__desc">Барный капучино на молоке или овсяном: бархатная пенка, сбалансированная горчинка.</p>
-          </div>
-        </article>
-        <article class="card reveal" role="listitem" data-category="coffee">
-          <div class="card__imgwrap"><img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=600&q=70" alt="Стакан холодного кофе латте со слоями молока и льда"></div>
-          <div class="card__body">
-            <span class="tag">Кофе</span>
-            <div class="card__row"><h3>Латте</h3><span class="price">260 ₽</span></div>
-            <p class="card__desc">Больше молока, меньше эспрессо: вариант для неспешных утр. Можно со сиропом из нашей линейки.</p>
-          </div>
-        </article>
-        <article class="card reveal" role="listitem" data-category="coffee">
-          <div class="card__imgwrap"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&q=70" alt="Кофе фильтр-метод в стеклянном кувшине рядом с чашкой"></div>
-          <div class="card__body">
-            <span class="tag">Кофе</span>
-            <div class="card__row"><h3>Фильтр-кофе</h3><span class="price">220 ₽</span></div>
-            <p class="card__desc">Спросите, что обжарено на этой неделе: эфиопия с цитрусом или колумбия с какао.</p>
-          </div>
-        </article>
-        <!-- Десерты -->
-        <article class="card reveal" role="listitem" data-category="dessert">
-          <div class="card__imgwrap"><img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&q=70" alt="Кусок творожного чизкейка с ягодным соусом на тарелке"></div>
-          <div class="card__body">
-            <span class="tag">Десерт</span>
-            <div class="card__row"><h3>Чизкейк</h3><span class="price">320 ₽</span></div>
-            <p class="card__desc">Печём сами, без полуфабрикатов: творожная основа, песочная подложка, ягодный соус.</p>
-          </div>
-        </article>
-        <article class="card reveal" role="listitem" data-category="dessert">
-          <div class="card__imgwrap"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=70" alt="Свежие круассаны на пергаментной бумаге"></div>
-          <div class="card__body">
-            <span class="tag">Десерт</span>
-            <div class="card__row"><h3>Круассан</h3><span class="price">180 ₽</span></div>
-            <p class="card__desc">Классический слоёный, из масла 82,5%. Выпекаем утром: к 8:00 он уже хрустит.</p>
-          </div>
-        </article>
-        <article class="card reveal" role="listitem" data-category="dessert">
-          <div class="card__imgwrap"><img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=600&q=70" alt="Шоколадный брауни, разрезанный пополам, с крошками на доске"></div>
-          <div class="card__body">
-            <span class="tag">Десерт</span>
-            <div class="card__row"><h3>Брауни</h3><span class="price">210 ₽</span></div>
-            <p class="card__desc">Тягучий внутри, с крупной шоколадной крошкой. Хорош и с эспрессо, и с молоком.</p>
-          </div>
-        </article>
-        <article class="card reveal" role="listitem" data-category="dessert">
-          <div class="card__imgwrap"><img src="https://images.unsplash.com/photo-1488477180002-9d6d9a8a3c95?w=600&q=70" alt="Морковный торт со сливочным кремом между коржами"></div>
-          <div class="card__body">
-            <span class="tag">Десерт</span>
-            <div class="card__row"><h3>Морковный торт</h3><span class="price">290 ₽</span></div>
-            <p class="card__desc">С грецким орехом и крем-чизом. Наш самый «спокойный» десерт: обычно его берут на двоих.</p>
-          </div>
-        </article>
-        <!-- Сезонное -->
-        <article class="card reveal" role="listitem" data-category="seasonal">
-          <div class="card__imgwrap"><img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&q=70" alt="Кружка с тыквенным латте, рядом палочки корицы и палочка в напитке"></div>
-          <div class="card__body">
-            <span class="tag">Сезонное</span>
-            <div class="card__row"><h3>Тыквенный латте</h3><span class="price">300 ₽</span></div>
-            <p class="card__desc">Готовим сироп из запечённой тыквы сами, без ароматизаторов. Пока на полках есть тыква.</p>
-          </div>
-        </article>
-        <article class="card reveal" role="listitem" data-category="seasonal">
-          <div class="card__imgwrap"><img src="https://images.unsplash.com/photo-1476718406336-bb5a9690ee2?w=600&q=70" alt="Клюквенный напиток со льдом и ягодами в стакане"></div>
-          <div class="card__body">
-            <span class="tag">Сезонное</span>
-            <div class="card__row"><h3>Клюквенный шруб с газом</h3><span class="price">230 ₽</span></div>
-            <p class="card__desc">Безжалостно кисловатый и освежающий. Кофеиновый вариант: с шотом эспрессо (+80 ₽).</p>
-          </div>
-        </article>
-        <article class="card reveal" role="listitem" data-category="seasonal">
-          <div class="card__imgwrap"><img src="https://images.unsplash.com/photo-1519676867240-f03562e64548?w=600&q=70" alt="Тёплый пряный напиток с долькой апельсина и звездой бадьяна"></div>
-          <div class="card__body">
-            <span class="tag">Сезонное</span>
-            <div class="card__row"><h3>Апельсин-глинтвейн (б/а)</h3><span class="price">250 ₽</span></div>
-            <p class="card__desc">Апельсиновый сок, бадьян, корица, гвоздика. Греем, но не кипятим.</p>
-          </div>
-        </article>
-        <article class="card reveal" role="listitem" data-category="seasonal">
-          <div class="card__imgwrap"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=70" alt="Сэндвич с ветчиной и сыром на деревянной доске"></div>
-          <div class="card__body">
-            <span class="tag">Сезонное</span>
-            <div class="card__row"><h3>Тёплый сэндвич дня</h3><span class="price">350 ₽</span></div>
-            <p class="card__desc">Начинка зависит от того, что привёз наш поставщик. Сегодня: бри, ветчина, горчичный мёд.</p>
-          </div>
-        </article>
-        <p class="no-results" id="no-results" hidden>Ничего не найдено. Попробуйте другое слово или выберите другую категорию.</p>
+      <div class="hero-circles" aria-label="Популярные напитки">
+        <a class="circle-card" href="menu.html">
+          <span class="circle-img">
+            <img src="images/espresso.jpg" alt="Стакан двойного эспрессо с золотистой пенкой" width="480" height="480">
+          </span>
+          <span class="circle-name">Эспрессо</span>
+        </a>
+        <a class="circle-card" href="menu.html">
+          <span class="circle-img">
+            <img src="images/latte.jpg" alt="Высокий стакан латте со слоями эспрессо, молока и молочной пены" width="480" height="480">
+          </span>
+          <span class="circle-name">Латте</span>
+        </a>
+        <a class="circle-card" href="menu.html">
+          <span class="circle-img">
+            <img src="images/cappuccino.jpg" alt="Стакан капучино с толстой молочной пеной и корицей" width="480" height="480">
+          </span>
+          <span class="circle-name">Капучино</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- О нас -->
-  <section id="about" aria-labelledby="about-title">
-    <div class="container">
-      <h2 id="about-title">О нас</h2>
-      <p style="max-width:44rem;color:var(--ink-soft)">Нас трое: мы открыли «Пример 3» на пересечении трёх улиц, отсюда и название. Мы не претендуем на звание «лучших в городе»: мы просто варим кофе, который сами пьём каждый день, со свежей обжаркой, честными пропорциями и без суррогатной химии в сиропах. Десерты печём на своей кухне небольшими партиями, поэтому вечером какого-то десерта может уже не быть, и мы честно скажем об этом.</p>
-    </div>
-  </section>
-
-  <!-- Контакты  -->
-  <section id="contacts" aria-labelledby="contacts-title">
-    <div class="container">
-      <h2 id="contacts-title">Как нас найти</h2>
-      <ul style="list-style:none;color:var(--ink-soft);display:grid;gap:.5rem">
-        <li><strong>Часы работы:</strong> пн-пт 8:00-21:00, сб-вс 9:00-22:00</li>
-        <li><strong>Почта:</strong> <a href="mailto:hello@example3.coffee">hello@example3.coffee</a></li>
-        <li><strong>Адрес:</strong> Тверская улица, дом 3, строение 1. Ищите навес с терракотовым навесом и запахом свежей обжарки с утра.</li>
-      </ul>
-      <p style="margin-top:1rem;color:var(--ink-soft)">Мы не рассылаем спам и не собираем данные: на сайте нет форм, подписки и регистрации. Если письмо от нас попало к вам без согласия, напишите на почту, и мы разберёмся.</p>
-    </div>
-  </section>
-
-  <!-- FAQ-аккордеон -->
-  <section id="faq" aria-labelledby="faq-title">
-    <div class="container">
-      <h2 id="faq-title">Частые вопросы</h2>
-      <div class="accordion" id="accordion">
-        <div class="accordion__item">
-          <h3><button class="accordion__btn" aria-expanded="false" aria-controls="faq1"><span>Можно ли оплатить картой?</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></h3>
-          <div class="accordion__panel" id="faq1" role="region"><p>Да, мы принимаем карты и оплату по QR через банковское приложение. Оплата проходит только на нашем терминале: сайт никаких платежей не принимает и не хранит платёжных данных.</p></div>
-        </div>
-        <div class="accordion__item">
-          <h3><button class="accordion__btn" aria-expanded="false" aria-controls="faq2"><span>Есть ли кофе с собой?</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></h3>
-          <div class="accordion__panel" id="faq2" role="region"><p>Да, и если принесёте свою кружку, сделаем скидку 20 ₽: и на напиток, и на заботу о планете.</p></div>
-        </div>
-        <div class="accordion__item">
-          <h3><button class="accordion__btn" aria-expanded="false" aria-controls="faq3"><span>Как оформить возврат, если что-то не понравилось?</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></h3>
-          <div class="accordion__panel" id="faq3" role="region"><p>Скажите бариста или напишите нам на почту в тот же день: вернём деньги или переделаем напиток. Подробности в разделе «Условия возврата» в футере.</p></div>
-        </div>
-        <div class="accordion__item">
-          <h3><button class="accordion__btn" aria-expanded="false" aria-controls="faq4"><span>Берёте ли вы мои данные?</span><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button></h3>
-          <div class="accordion__panel" id="faq4" role="region"><p>Сайт не собирает персональные данные: нет форм, регистрации и аналитических трекеров. Cookie-баннер управляет только техническими cookie, которые запоминают ваш выбор по баннеру.</p></div>
-        </div>
+  <section class="section" id="about">
+    <div class="wrap">
+      <h2>О кофейне</h2>
+      <p class="section-lead">«Пример» – небольшая кофейня на Садовой. Мы открылись в 2021 году и с тех пор варим кофе так, как нам нравится пить его самим: не пережжённый, без лишней горечи, на нормальном молоке, а не на заменителе сливок.</p>
+      <p>В зале 26 мест, столик-подоконник и тихая задняя комната. Можно сидеть с ноутбуком, встречаться с друзьями или взять стакан с собой – мы никого не подгоняем. Перед Новым годом добавляем в напитки мандариновый сироп и проводим детские мастер-классы – по записи и с согласия родителя или законного представителя.</p>
+      <div class="facts">
+        <div class="fact"><strong>16</strong><span>напитков в меню</span></div>
+        <div class="fact"><strong>2021</strong><span>год открытия</span></div>
+        <div class="fact"><strong>26</strong><span>мест в зале</span></div>
+        <div class="fact"><strong>08:00</strong><span>открываемся в будни</span></div>
       </div>
     </div>
   </section>
+
+  <section class="section section-alt" id="contacts">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Контакты</h2>
+        <p class="section-lead">Мы в центре, вход со двора – со стороны арки.</p>
+      </div>
+      <div class="contact-list">
+        <h3>Как нас найти</h3>
+        <p><strong>Адрес:</strong> Москва, ул. Садовая 12.</p>
+        <p><strong>Телефон:</strong> <a href="tel:+74951234567">+7 (000) 000-00-00</a></p>
+        <p><strong>Почта:</strong> <a href="mailto:hello@primer-coffee.ru">hello@primer-coffee.ru</a></p>
+        <p><strong>Часы работы:</strong> пн–пт 08:00–21:00, сб–вс 09:00–22:00.</p>
+        <p><strong>Wi-Fi и розетки:</strong> есть, бесплатно, без пароля.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="newsletter">
+    <div class="wrap newsletter-in">
+      <div>
+        <h2>Новогодняя рассылка</h2>
+        <p>Раз или два в месяц: новые напитки,детские новогодние мастер-классы. Без спама и сообщений «осталась 1 чашка» – только то, что мы делаем сами.</p>
+      </div>
+      <form class="form" id="newsletter-form" novalidate>
+        <div class="field">
+          <label for="nl-email">Email</label>
+          <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="you@example.ru" required aria-describedby="nl-email-error">
+          <p class="field-error" id="nl-email-error" hidden></p>
+        </div>
+        <div class="field field-check">
+          <input id="nl-consent" name="consent" type="checkbox" required aria-describedby="nl-consent-error">
+          <label for="nl-consent">Я согласен на обработку моего email для отправки рассылки. Отписаться можно в любой момент – одной кнопкой.</label>
+          <p class="field-error" id="nl-consent-error" hidden></p>
+        </div>
+        <div class="field field-check">
+          <input id="nl-child" name="child-consent" type="checkbox">
+          <label for="nl-child">Я законный представитель и согласен на обработку данных несовершеннолетнего для детских мастер-классов. Подписка необязательна.</label>
+        </div>
+        <button class="btn btn-gold" type="submit">Подписаться</button>
+        <p class="form-success" id="nl-success" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="delete-data">
+    <div class="wrap">
+      <h2>Удаление моих данных</h2>
+      <p>Вы можете запросить удаление своей учётной записи и персональных данных. Мы не удерживаем данные, которые больше не нужны.</p>
+      <ol class="steps steps-plain">
+        <li>Напишите на <a href="mailto:privacy@primer-coffee.ru">privacy@primer-coffee.ru</a> с адреса, который указывали в подписке. В теме письма – «Запрос на удаление данных».</li>
+        <li>Укажите, что удалить: подписку на рассылку или все данные сразу.</li>
+        <li>Мы подтвердим получение письма в течение 2 рабочих дней и удалим данные в течение 30 дней. Исключение – документы, которые обязаны хранить по закону.</li>
+      </ol>
+      <p>Если вы не хотите удалять аккаунт, но больше не получаете писем, – нажмите «Отписаться от рассылки» в подвале сайта. Эта кнопка также есть в каждом письме рассылки.</p>
+    </div>
+  </section>
+
 </main>
 
-<!-- Футер -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer__grid">
-      <div>
-        <h3>Контакты</h3>
-        <p>Тверская улица, дом 3, строение 1<br>Часы работы: пн-пт 8:00-21:00, сб-вс 9:00-22:00<br>Почта: <a href="mailto:hello@example3.coffee">hello@example3.coffee</a></p>
-      </div>
-      <div>
-        <h3>Документы</h3>
-        <ul style="list-style:none;display:grid;gap:.4rem">
-          <li><button class="footer-doc" data-doc="privacy" style="background:none;border:none;color:#F3C08A;cursor:pointer;font:inherit;padding:0;text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-skip-ink:none;text-underline-offset:3px">Политика защиты персональных данных</button></li>
-          <li><button class="footer-doc" data-doc="offer" style="background:none;border:none;color:#F3C08A;cursor:pointer;font:inherit;padding:0;text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-skip-ink:none;text-underline-offset:3px">Публичная оферта</button></li>
-          <li><button class="footer-doc" data-doc="refund" style="background:none;border:none;color:#F3C08A;cursor:pointer;font:inherit;padding:0;text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-skip-ink:none;text-underline-offset:3px">Условия возврата</button></li>
-          <li><button class="footer-doc" data-doc="cookies" style="background:none;border:none;color:#F3C08A;cursor:pointer;font:inherit;padding:0;text-decoration:underline;text-decoration-thickness:1.5px;text-decoration-skip-ink:none;text-underline-offset:3px">Политика использования cookie</button></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Реквизиты</h3>
-        <p style="font-size:.9rem">Кофейня «Пример 3»<br>Юридический адрес: Тверская улица, дом 3, строение 1<br>Электронная почта для корреспонденции: hello@example3.coffee</p>
-      </div>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-brand">
+      <p class="logo logo-footer"><span class="logo-mark" aria-hidden="true"></span><span class="logo-text">Пример<span class="logo-sub">кофейня</span></span></p>
+      <p>Кофейня на Садовой, 12. Шестнадцать напитков.</p>
+      <p class="footer-note">Шрифты – системные, внешние сервисы не подключаются. Фотографии напитков вырезаны из инфографики Coffee Guide и используются как демонстрационные.</p>
     </div>
-    <p class="kid-note">Согласие на обработку данных детей: персональные данные лиц до 14 лет мы обрабатываем только с согласия их законного представителя. Сайт вообще не собирает данные, но если вы связались с нами по почте о ребёнке, при необходимости мы запросим такое согласие.</p>
-    <p class="footer__bottom">© 2026 Кофейня «Пример 3». Изображения: Unsplash (свободная лицензия); шрифты: Google Fonts (SIL OFL). Сторонние аналитические SDK и трекеры не подключены.</p>
+    <nav class="footer-col" aria-label="Документы">
+      <h2>Документы</h2>
+      <ul>
+        <li><a href="legal.html#privacy">Политика защиты данных</a></li>
+        <li><a href="legal.html#offer">Публичная оферта</a></li>
+        <li><a href="legal.html#refund">Условия возврата</a></li>
+        <li><a href="legal.html#cookie-policy">Политика cookie</a></li>
+        <li><a href="index.html#delete-data">Удаление моих данных</a></li>
+      </ul>
+    </nav>
+    <div class="footer-col">
+      <h2>Рассылка</h2>
+      <p>Письмо раз или два в месяц. Отписка – в один клик.</p>
+      <button class="link-btn" type="button" data-open="unsubscribe-modal">Отписаться от рассылки</button>
+      <button class="link-btn" type="button" data-open-cookie-settings>Настройки cookie</button>
+    </div>
+    <div class="footer-col">
+      <h2>Реквизиты компании</h2>
+      <address>
+        ООО «Пример»<br>
+        ИНН 0000000000<br>
+        ОГРН 0000000000000<br>
+        г. Москва, ул. Садовая, д. 12.<br>
+        <a href="mailto:hello@primer-coffee.ru">hello@primer-coffee.ru</a>
+      </address>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year">2026</span> ООО «Пример». При использовании материалов сайта ссылка на источник обязательна.</p>
   </div>
 </footer>
 
-<!-- Cookie-баннер -->
-<div class="cookie-overlay" id="cookie-overlay"></div>
-<div class="cookie" id="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
-  <div class="cookie__head">
-    <h2 id="cookie-title" style="font-size:1.15rem">Про cookie</h2>
-    <button class="cookie__close" id="cookie-close" aria-label="Закрыть баннер cookie (равнозначно отклонить)">&times;</button>
-  </div>
-  <p id="cookie-desc">Мы используем cookie, чтобы запомнить ваш выбор на этом баннере. Никакой рекламы. Подробнее в <a href="#" class="footer-doc" data-doc="cookies">политике cookie</a>.</p>
-  <div class="cookie__settings" id="cookie-settings">
-    <label class="cookie__cat"><input type="checkbox" checked disabled><span><strong>Обязательные</strong> - обеспечивают работу сайта и сохранение вашего выбора. Отключить нельзя.</span></label>
-    <label class="cookie__cat"><input type="checkbox" id="cookie-cat-analytics"><span><strong>Аналитика</strong> - анонимная статистика посещений. Сейчас на сайте аналитика не подключена; если включите и мы её добавим, она будет работать только с вашим согласием.</span></label>
-    <label class="cookie__cat"><input type="checkbox" id="cookie-cat-marketing"><span><strong>Маркетинг</strong> - рекламные и отслеживающие cookie. На сайте не используются; чекбокс сохраняет ваш выбор на будущее.</span></label>
-  </div>
-  <div class="cookie__row">
-    <button class="btn" id="cookie-accept">Принять все</button>
-    <button class="btn btn--ghost" id="cookie-settings-btn" aria-expanded="false" aria-controls="cookie-settings">Настройки</button>
-    <button class="btn btn--ghost" id="cookie-decline">Отклонить</button>
+<div class="modal" id="unsubscribe-modal" role="dialog" aria-modal="true" aria-labelledby="unsub-title" hidden>
+  <div class="modal-box">
+    <button class="icon-btn modal-close" type="button" data-close="unsubscribe-modal" aria-label="Закрыть окно">✕</button>
+    <h2 id="unsub-title">Отписаться от рассылки</h2>
+    <p>Введите email, на который оформлена подписка. Мы удалим адрес из списка рассылки и не будем отправлять письма.</p>
+    <form class="form" id="unsubscribe-form" novalidate>
+      <div class="field">
+        <label for="unsub-email">Email</label>
+        <input id="unsub-email" name="email" type="email" autocomplete="email" required aria-describedby="unsub-error">
+        <p class="field-error" id="unsub-error" hidden></p>
+      </div>
+      <button class="btn btn-primary" type="submit">Отписаться</button>
+      <p class="form-success" id="unsub-success" hidden></p>
+    </form>
   </div>
 </div>
 
-<!-- Юридические модальные окна -->
-<div class="modal" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-title">
-  <div class="modal__overlay" data-close></div>
-  <div class="modal__box">
-    <div class="modal__head">
-      <h2 id="doc-title">Документ</h2>
-      <button class="modal__close" aria-label="Закрыть окно" data-close>×</button>
-    </div>
-    <div class="modal__body" id="doc-body" tabindex="-1"></div>
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Согласие на использование cookie" hidden>
+  <p>Мы используем только необходимые cookie и данные браузера: они запоминают ваш выбор согласия. Рекламных и сторонних аналитических cookie на сайте нет. Подробнее – в <a href="legal.html#cookie-policy">политике cookie</a>.</p>
+  <div class="cookie-actions">
+    <button class="btn btn-gold" type="button" data-consent="all">Принять все</button>
+    <button class="btn btn-ghost-light" type="button" data-consent="necessary">Только необходимые</button>
   </div>
 </div>
 
-<script>
-/* ===== Мобильное меню ===== */
-const burger = document.getElementById('burger');
-const nav = document.getElementById('site-nav');
-burger.addEventListener('click', () => {
-  const open = nav.classList.toggle('is-open');
-  burger.setAttribute('aria-expanded', String(open));
-  burger.setAttribute('aria-label', open ? 'Закрыть меню навигации' : 'Открыть меню навигации');
-});
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  nav.classList.remove('is-open');
-  burger.setAttribute('aria-expanded', 'false');
-}));
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-/* ===== Каталог */
-const grid = document.getElementById('grid');
-const cards = [...grid.querySelectorAll('.card')];
-const noResults = document.getElementById('no-results');
-const searchInput = document.getElementById('search');
-const filterBtns = [...document.querySelectorAll('.filters [data-filter]')];
-let activeCategory = null;   // null = «Все»
-let searchTimer = null;
-
-function applyFilters() {
-  const q = searchInput.value.trim().toLowerCase();
-  let visible = 0;
-  cards.forEach(card => {
-    const okCategory = activeCategory === null
-      ? true
-      : card.dataset.category === activeCategory;
-    const okSearch = q === ''
-      ? true
-      : card.textContent.toLowerCase().includes(q); 
-    const show = okCategory && okSearch;            
-    card.classList.toggle('hidden', !show);         
-    if (show) visible++;
-  });
-  noResults.hidden = visible > 0;
-  noResults.textContent = (visible === 0 && q)
-    ? 'Ничего не найдено по запросу «' + searchInput.value.trim() + '». Попробуйте другое слово или выберите другую категорию.'
-    : 'Ничего не найдено в выбранной категории. Попробуйте другой запрос или категорию «Все».';
-}
-
-/* Фильтры */
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
-    btn.classList.add('active');
-    btn.setAttribute('aria-pressed','true');
-    activeCategory = btn.dataset.filter === 'all' ? null : btn.dataset.filter;
-    applyFilters();
-  });
-});
-
-/* Поиск */
-searchInput.addEventListener('input', () => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(applyFilters, 180);
-});
-
-/* ===== Появление карточек при скролле  ===== */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
-}, { threshold: .15 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-/* ===== Аккордеон ===== */
-document.querySelectorAll('.accordion__btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const panel = document.getElementById(btn.getAttribute('aria-controls'));
-    const open = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!open));
-    panel.style.maxHeight = open ? '0' : panel.scrollHeight + 'px';
-  });
-});
-
-/* ===== Модальные окна с удержанием фокуса и Escape ===== */
-const modal = document.getElementById('doc-modal');
-const docBody = document.getElementById('doc-body');
-const docTitle = document.getElementById('doc-title');
-const DOCS = {
-  privacy: { t: 'Политика защиты персональных данных', h: `<p>Сайт не собирает персональные данные и не содержит форм обратной связи. Принцип минимизации: мы запрашиваем только то, без чего не обойтись. На этом сайте таких случаев нет.</p><h3>Что может обрабатываться</h3><p>Если вы позвонили или написали нам на почту, мы обрабатываем ваши контакты исключительно для ответа и решения вашего вопроса. Мы не передаём данные третьим лицам и не используем их для рекламы.</p><h3>Ваши права</h3><p>Вы можете запросить доступ, исправление или удаление ваших данных, написав на <a href="mailto:hello@example3.coffee">hello@example3.coffee</a>. Ответ придёт в течение 10 рабочих дней. Данные лиц до 14 лет обрабатываются только с согласия законного представителя.</p><h3>Отписка от рассылки</h3><p>Если когда-либо вы получали от нас письма без согласия, сообщите об этом: мы исключим ваш адрес из любых рассылок и не добавим его снова.</p>` },
-  offer: { t: 'Публичная оферта', h: `<p>Настоящий документ определяет условия оказания услуг кофейней «Пример 3» при продаже напитков и десертов в помещении кофейни.</p><h3>1. Предмет</h3><p>Продавец реализует напитки и десерты, указанные в меню на сайте и на вывеске. Цены на сайте справочные; актуальную цену называет бариста до оплаты.</p><h3>2. Порядок</h3><p>Заказ оформляется на месте или по почте заранее. Оплата проходит на терминале кофейни. Сайт платежей не принимает и платёжные данные не обрабатывает.</p><h3>3. Реквизиты</h3><p>Кофейня «Пример 3», адрес: Тверская улица, дом 3, строение 1, почта для корреспонденции: hello@example3.coffee.</p>` },
-  refund: { t: 'Условия возврата', h: `<p>Мы хотим, чтобы каждый напиток вам нравился, но если что-то пошло не так:</p><h3>Напиток или десерт</h3><p>Если качество вас не устроило, скажите бариста в тот же день: переделаем напиток или вернём деньги на карту, с которой вы платили.</p><h3>Оплачено, но не получено</h3><p>Если вы оплатили предзаказ заранее и не смогли забрать его, напишите нам на почту: вернём деньги в течение 3 рабочих дней.</p><h3>Как обратиться</h3><p>На месте: любому сотруднику. Дистанционно: на <a href="mailto:hello@example3.coffee">hello@example3.coffee</a> с указанием даты и суммы покупки. Ответ придёт в течение 5 рабочих дней.</p>` },
-  cookies: { t: 'Политика использования cookie', h: `<p>Мы используем минимальный набор cookie:</p><h3>Какие cookie есть</h3><p>Только один технический cookie (<code>cookie_consent</code>), который запоминает ваш ответ на баннере cookie, чтобы не показывать его при каждом визите. Аналитических, рекламных и сторонних cookie на сайте нет.</p><h3>Управление</h3><p>Вы можете принять или отклонить cookie: обе опции равнозначны, сайт работает и так, и так. Чтобы сбросить выбор, очистите данные сайта в настройках браузера.</p>` }
-};
-let lastFocus = null;
-function openDoc(key) {
-  const d = DOCS[key]; if (!d) return;
-  docTitle.textContent = d.t;
-  docBody.innerHTML = d.h; /* содержимое */
-  lastFocus = document.activeElement;
-  modal.classList.add('is-open');
-  document.body.style.overflow = 'hidden';
-  docBody.focus();
-}
-function closeModal() {
-  modal.classList.remove('is-open');
-  document.body.style.overflow = '';
-  if (lastFocus) lastFocus.focus();
-}
-document.addEventListener('click', e => {
-  const t = e.target.closest('[data-doc]');
-  if (t) { e.preventDefault(); openDoc(t.dataset.doc); return; }
-  if (e.target.closest('[data-close]')) closeModal();
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    if (modal.classList.contains('is-open')) closeModal();
-    else if (cookie.classList.contains('is-open')) { saveConsent({ mode:'declined', analytics:false, marketing:false }); } // баннер: Escape = «Отклонить»
-    else if (nav.classList.contains('is-open')) { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded','false'); burger.focus(); }
-  }
-  /* простой focus trap внутри открытой модалки */
-  if (e.key === 'Tab' && modal.classList.contains('is-open')) {
-    const f = modal.querySelectorAll('button, a[href], [tabindex="-1"]');
-    const first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-});
-document.querySelectorAll('.card__imgwrap img').forEach(img => {
-  img.addEventListener('error', () => { img.style.display = 'none'; });
-});
-
-/* ===== Cookie-баннер */
-const cookie = document.getElementById('cookie');
-const cookieOverlay = document.getElementById('cookie-overlay');
-const COOKIE_KEY = 'cookie_consent';
-const COOKIE_TTL_DAYS = 180;
-
-function readConsent() {
-  try {
-    const raw = localStorage.getItem(COOKIE_KEY);
-    if (!raw) return null;
-    const d = JSON.parse(raw);
-    if (Date.now() - d.ts > COOKIE_TTL_DAYS * 24 * 60 * 60 * 1000) return null; // истёк срок
-    return d;
-  } catch (e) { return null; }
-}
-function saveConsent(v) {
-  try { localStorage.setItem(COOKIE_KEY, JSON.stringify({ ts: Date.now(), ...v })); } catch (e) {}
-  closeCookie();
-}
-function showCookie() {
-  cookie.classList.add('is-open');
-  cookieOverlay.classList.add('is-open');
-  document.getElementById('cookie-accept').focus();
-}
-function closeCookie() {
-  cookie.classList.remove('is-open');
-  cookieOverlay.classList.remove('is-open');
-}
-
-try {
-  if (!readConsent()) setTimeout(showCookie, 600);
-} catch (e) { 
-document.getElementById('cookie-accept').addEventListener('click', () => saveConsent({ mode:'all', analytics:true, marketing:true }));
-document.getElementById('cookie-decline').addEventListener('click', () => saveConsent({ mode:'declined', analytics:false, marketing:false }));
-document.getElementById('cookie-settings-btn').addEventListener('click', () => {
-  const s = document.getElementById('cookie-settings');
-  const open = s.classList.toggle('is-open');
-  document.getElementById('cookie-settings-btn').setAttribute('aria-expanded', String(open));
-  if (open) {
-    if (!document.getElementById('cookie-save')) {
-      const b = document.createElement('button');
-      b.className = 'btn'; b.id = 'cookie-save'; b.textContent = 'Сохранить выбор';
-      document.getElementById('cookie-settings').after(b);
-      b.addEventListener('click', () => saveConsent({
-        mode:'custom',
-        analytics: document.getElementById('cookie-cat-analytics').checked,
-        marketing: document.getElementById('cookie-cat-marketing').checked
-      }));
-    }
-  }
-});
-document.getElementById('cookie-close').addEventListener('click', () => saveConsent({ mode:'declined', analytics:false, marketing:false }));
-cookieOverlay.addEventListener('click', () => saveConsent({ mode:'declined', analytics:false, marketing:false }));
-</script>
+<script src="script.js" defer></script>
 </body>
 </html>
